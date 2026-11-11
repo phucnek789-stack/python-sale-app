@@ -1,14 +1,14 @@
-from numba.scripts.generate_lower_listing import description
 from sqlalchemy import Column, Integer, Float, String, Text, Boolean, ForeignKey
 from sqlalchemy.orm import relationship
-from sympy.integrals.meijerint_doc import category
-
 from saleappPP.eapp import db, app
 
 class Category(db.Model):
     id = Column(Integer, primary_key=True, autoincrement=True)
     name = Column(String(50), nullable=False, unique=True)
     products = relationship('Product', backref='category', lazy=True)
+
+    def __str__(self):
+        return self.name
 
 class Product(db.Model):
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -33,14 +33,14 @@ class Product(db.Model):
 
 if __name__ == '__main__':
     with app.app_context():
-        #db.create_all()
-        # c1 = Category(name='Mobile')
-        # c2 = Category(name='Tablet')
-        # c3 = Category(name='Desktop')
-        # c4 = Category(name='laptop')
-        #
-        # db.session.add_all([c1, c2, c3, c4])
-        # db.session.commit()
+        # db.create_all()
+        c1 = Category(name='Mobile')
+        c2 = Category(name='Tablet')
+        c3 = Category(name='Desktop')
+        c4 = Category(name='laptop')
+
+        db.session.add_all([c1, c2, c3, c4])
+        db.session.commit()
         products = [{
             "id": 1,
             "name": "iPhone 7 Plus",

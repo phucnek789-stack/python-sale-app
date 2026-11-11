@@ -18,3 +18,6 @@ def load_products(kw=None, cate_id=None, page=1):
 
     # select * from.... limit 8 offset 9
     return query.order_by('id').slice(start, start + page_size).all()
+
+def count_products():
+    return Product.query.count()
