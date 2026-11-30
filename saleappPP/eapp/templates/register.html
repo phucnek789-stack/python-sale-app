@@ -5,21 +5,27 @@
 {% block content %}
     <h1 class="text-center text-success mt-2">Đăng ký</h1>
 
+    {% if err_msg %}
+        <div class="alert alert-danger">
+            {{ err_msg }}
+        </div>
+    {% endif %}
+
     <form method="post" action="/register" enctype="multipart/form-data">
         <div class="form-floating mb-3 mt-3">
-            <input type="text" class="form-control" id="name" placeholder="Nhập họ tên..." name="name"/>
+            <input type="text" class="form-control" id="name" placeholder="Nhập họ tên..." name="name" required/>
             <label for="name">Họ và tên</label>
         </div>
         <div class="form-floating mb-3 mt-3">
-            <input type="text" class="form-control" id="username" placeholder="Nhập tên đăng nhập..." name="username"/>
+            <input type="text" class="form-control" id="username" placeholder="Nhập tên đăng nhập..." name="username" required/>
             <label for="username">Tên đăng nhập</label>
         </div>
         <div class="form-floating mb-3 mt-3">
-            <input type="password" class="form-control" id="password" placeholder="Nhập mật khẩu..." name="password"/>
+            <input type="password" class="form-control" id="password" placeholder="Nhập mật khẩu..." name="password" required/>
             <label for="password">Mật khẩu</label>
         </div>
         <div class="form-floating mb-3 mt-3">
-            <input type="password" class="form-control" id="confirm" placeholder="Xác nhận mật khẩu..." name="confirm"/>
+            <input type="password" class="form-control" id="confirm" placeholder="Xác nhận mật khẩu..." name="confirm" required/>
             <label for="confirm">Xác nhận mật khẩu</label>
         </div>
         <div class="form-floating mb-3 mt-3">

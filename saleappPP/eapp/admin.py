@@ -2,14 +2,29 @@ from flask_admin.contrib.sqla import ModelView
 from flask_admin import BaseView, expose
 from wtforms.fields.numeric import FloatField
 
-from saleappPP.eapp.models import Category, Product
-from saleappPP.eapp import app, db
-from flask_admin import Admin
+from saleappPP.eapp.models import Category, Product, UserRoleEnum
+from saleappPP.eapp import app, db, dao
+from flask_admin import Admin, AdminIndexView
+from flask_login import logout_user, current_user
+from flask import redirect
 
-admin = Admin(app=app, name="E-commerce's Admin")
+class MyAdminIndexView(AdminIndexView):
+    @expose('/')
+    def __index__(self):
+        return self.render('admin/index.html', states=dao.count_products_by_cate())
+
+admin = Admin(app=app, name="E-commerce's Admin", index_view=MyAdminIndexView())
+
+class AdminView(ModelView):
+    def is_accessible(self) -> bool:
+        return current_user.is_authenticated and current_user.user_role == UserRoleEnum.ADMIN
+
+class BaseAdminView(BaseView):
+    def is_accessible(self) -> bool:
+        return current_user.is_authenticated
 
 '''Ctrl + click để mở rộng'''
-class ProductView(ModelView):
+class ProductView(AdminView):
     column_list = ['id', 'name', 'active', 'category_id']
     column_searchable_list = ['name']
     can_export = True
@@ -20,11 +35,18 @@ class ProductView(ModelView):
         'price': FloatField
     }
 
-class StatsView(BaseView):
-    @expose("/")
+class StatsView(BaseAdminView):
+    @expose('/')
     def __index__(self):
         return self.render('admin/stats.html')
 
-admin.add_view(ModelView(Category, db.session))
+class LogoutView(BaseAdminView):
+    @expose('/')
+    def __index__(self):
+        logout_user()
+        return redirect('/admin')
+
+admin.add_view(AdminView(Category, db.session))
 admin.add_view(ProductView(Product, db.session))
 admin.add_view(StatsView(name="Thống kê"))
+admin.add_view(LogoutView(name="Đăng xuất"))
